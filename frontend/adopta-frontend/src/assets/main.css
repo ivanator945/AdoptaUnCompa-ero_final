@@ -1,0 +1,56 @@
+@import './base.css';
+
+/* =============================================================
+   CONFIGURACIÓN DE PANTALLA COMPLETA
+   ============================================================= */
+#app {
+  width: 100%;       /* Ocupa todo el ancho */
+  max-width: 100%;   /* Eliminamos el límite de 1280px */
+  margin: 0;
+  padding: 0;        /* Eliminamos el padding que encoge el diseño */
+  font-weight: normal;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =============================================================
+   ENLACES Y DETALLES "GREEN" MODERNOS
+   ============================================================= */
+a,
+.green {
+  text-decoration: none;
+  color: #4CAF50;    /* Un verde más sólido y profesional */
+  transition: var(--transition, 0.3s ease);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: rgba(76, 175, 80, 0.1); /* Efecto sutil al pasar el mouse */
+    color: #388E3C;
+  }
+}
+
+/* =============================================================
+   CORRECCIÓN PARA MONITORES GRANDES (DESKTOP)
+   ============================================================= */
+@media (min-width: 1024px) {
+  body {
+    /* Eliminamos el 'place-items: center' que centra todo en un cuadro pequeño */
+    display: block; 
+  }
+
+  #app {
+    /* Eliminamos el grid de dos columnas que suele venir en Vue */
+    grid-template-columns: none; 
+    padding: 0;
+  }
+}
+
+/* Detalle extra para que el contenido no pegue a los bordes en pantallas gigantes */
+.contenedor-central {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}

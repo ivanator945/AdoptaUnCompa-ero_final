@@ -1,0 +1,179 @@
+/* =============================================================
+   ESTILOS GLOBALES & VARIABLES PREMIUM
+   ============================================================= */
+:root {
+  /* Paleta de colores inspirada en la naturaleza y confianza */
+  --color-primario: #4CAF50;
+  --color-primario-glow: rgba(76, 175, 80, 0.4);
+  --color-primario-oscuro: #388E3C;
+  --color-fondo: #f0f2f5; 
+  --color-blanco: #ffffff;
+  --color-texto: #1a202c;
+  --color-texto-light: #4a5568;
+  
+  /* Efectos de Elevación */
+  --sombra-suave: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --sombra-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  --radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =============================================================
+   RESET & ESTRUCTURA BASE
+   ============================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =============================================================
+   HERO - IMPACTO VISUAL (Full Screen Look)
+   ============================================================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 85vh; /* Casi pantalla completa */
+  background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)),
+              url('/img/Portada.jpeg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* Efecto Glassmorphism (Cristal) */
+.hero-content {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 50px 70px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--sombra-premium);
+  max-width: 850px;
+  width: 100%;
+  animation: slideUpFade 1s ease-out forwards;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: white;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.hero-content p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 35px;
+}
+
+/* =============================================================
+   BOTONES MODERNOS
+   ============================================================= */
+.btn-primario {
+  background-color: var(--color-primario);
+  color: white;
+  padding: 16px 40px;
+  border-radius: 50px; /* Estilo cápsula */
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  border: none;
+  box-shadow: 0 8px 20px var(--color-primario-glow);
+}
+
+.btn-primario:hover {
+  background-color: var(--color-primario-oscuro);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 25px var(--color-primario-glow);
+}
+
+/* =============================================================
+   CONTENEDORES DE CONTENIDO
+   ============================================================= */
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin: -60px auto 60px; /* Eleva el contenido sobre el hero */
+  padding: 0 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.contenedor-central {
+  background: var(--color-blanco);
+  padding: 60px;
+  border-radius: var(--radius);
+  box-shadow: var(--sombra-premium);
+  text-align: center;
+}
+
+.contenedor-central h2 {
+  color: var(--color-texto);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  letter-spacing: -0.5px;
+}
+
+/* =============================================================
+   ANIMACIONES & RESPONSIVE
+   ============================================================= */
+@keyframes slideUpFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(40px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero { height: 70vh; }
+  .hero-content { padding: 40px; }
+  .contenedor { margin-top: -30px; }
+}
+
+@media (max-width: 600px) {
+  .hero-content { padding: 30px 20px; border-radius: 20px; }
+  .hero-content h1 { font-size: 2.2rem; }
+  .contenedor-central { padding: 30px 20px; }
+}
